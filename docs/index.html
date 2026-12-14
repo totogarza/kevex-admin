@@ -1,0 +1,3306 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>BREAKER’S · Coach Log</title>
+  <style>
+:root{color-scheme:dark;--bg:#101215;--panel:#181c20;--panel-deep:#131619;--line:#30363c;--text:#f4f6f5;--muted:#aeb7b6;--accent:#caf963;--dark:#1b260a;--error:#ff9c92;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text)}.shell{max-width:1120px;margin:auto;padding-inline:26px}.site-header{background:#111417;border-bottom:1px solid var(--line)}.bar,.identity,.account,.actions,.row,.section-head{display:flex;align-items:center;gap:12px}.bar,.section-head{justify-content:space-between}.bar{min-height:72px}.identity strong{font-size:1rem;letter-spacing:.11em}.identity small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.21em;margin-top:2px}.logo{background:var(--accent);color:var(--dark);display:grid;place-items:center;width:39px;height:39px;font-size:1.2rem;font-weight:950;font-style:italic}.account span{font-size:.75rem;color:var(--muted)}.workspace{padding-top:20px;padding-bottom:72px}nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:30px;overflow:auto}nav button{border-radius:5px 5px 0 0;border-color:transparent;background:none;color:var(--muted);min-width:84px}nav button[aria-current]{color:var(--accent);border-bottom-color:var(--accent);background:#222a1a}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.25rem,6vw,3.65rem);font-weight:850;letter-spacing:-.06em;line-height:1.04}h2{font-size:1.35rem;letter-spacing:-.03em}h3{font-size:1.05rem}p{line-height:1.5}p+*,h2+*,h3+*{margin-top:7px}.muted{color:var(--muted);font-size:.88rem}.error{color:var(--error);font-size:.9rem}.section-head{margin-bottom:24px}.section-head p{margin-top:8px}.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:13px}.stack{display:grid;gap:12px}.actions{flex-wrap:wrap}.actions.end{justify-content:flex-end}button,.button,input,select,textarea{font:inherit;border-radius:7px;border:1px solid var(--line)}button,.button{min-height:42px;padding:8px 13px;font-size:.86rem;font-weight:700;cursor:pointer;background:#24292e;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover,.button:hover{filter:brightness(1.15)}button:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);color:var(--dark);border-color:var(--accent)}.quiet{background:transparent}.danger{color:var(--error)}button:focus-visible,.button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input,select,textarea{width:100%;background:var(--panel-deep);color:var(--text);padding:10px;min-height:43px}textarea{min-height:84px;resize:vertical}label{display:grid;gap:5px;color:#d6dcdb;font-size:.83rem;font-weight:650}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:18px}.filters .actions{align-self:end}.login{max-width:460px;margin:clamp(28px,9vh,94px) auto}.login .panel{margin-top:24px;padding:22px}.login h1{font-size:clamp(2.4rem,7vw,3.6rem)}.pill{display:inline-flex;width:max-content;border:1px solid #4f6233;color:var(--accent);border-radius:20px;padding:3px 8px;font-size:.73rem;font-weight:700}.exercise-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.exercise-head select{width:auto;min-height:36px;padding:6px}.sets,.set{display:grid;gap:7px}.set{grid-template-columns:2.1rem minmax(0,1fr) minmax(0,1fr) 2.85rem;align-items:center}.set input{text-align:center;font-variant-numeric:tabular-nums}.set input[type=checkbox]{width:24px;height:24px;min-height:0;justify-self:center;accent-color:var(--accent)}.set-name{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}.set-head{font-size:.72rem;color:var(--muted);text-align:center}.floor-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.floor-foot p{margin:0}.empty{border:1px dashed var(--line);padding:28px 18px;color:var(--muted);border-radius:12px}.day-edit{border:1px solid var(--line);border-radius:9px;padding:12px}.day-edit legend{padding:0 6px;color:var(--muted)}.exercise-edit{display:grid;grid-template-columns:minmax(120px,2fr) minmax(75px,1fr) 70px 66px auto;gap:8px;align-items:end}.responsive-scroll{max-height:44vh;overflow:auto;padding:2px}.session-series{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}.series-chip{background:var(--panel-deep);border:1px solid var(--line);padding:4px 7px;border-radius:5px;font-size:.78rem;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:750}details[open] summary{margin-bottom:13px}dialog{width:min(720px,calc(100% - 22px));max-height:92vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #59616a;border-radius:12px;padding:20px}dialog::backdrop{background:#080a0bcc}.dialog-head{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}#notice{position:fixed;z-index:3;bottom:15px;right:15px;max-width:min(430px,calc(100% - 30px));background:#d9ff92;color:#202b0e;padding:13px 16px;border-radius:9px;font-size:.9rem;font-weight:700}#notice[data-error]{background:#ffd1cc;color:#490d08}.file-label input{font-size:.8rem}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:18px;min-height:18px;accent-color:var(--accent)}
+@media(max-width:580px){.shell{padding-inline:14px}.bar{min-height:62px}.workspace{padding-top:10px}nav{margin-bottom:21px}.section-head{align-items:flex-start;flex-wrap:wrap;gap:12px}.panel,details{padding:13px}.exercise-edit{grid-template-columns:1fr 1fr 1fr}.exercise-edit label:first-child{grid-column:span 2}.floor-foot{align-items:stretch;flex-direction:column}.floor-foot .primary{width:100%}.login .panel{padding:18px}.account{gap:6px}}
+.capture-fields{margin:0;padding:0;border:0;min-width:0}.capture-fields:disabled{opacity:.68}.equipment{width:min(100%,300px);margin-block:3px}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar shell">
+      <div class="identity"><span class="logo" aria-hidden="true">B/</span><div><strong>BREAKER’S</strong><small>COACH LOG</small></div></div>
+      <div class="account"><span id="mode"></span><button id="logout" type="button" class="quiet" hidden>Salir</button></div>
+    </div>
+  </header>
+  <div class="workspace shell">
+    <nav id="nav" aria-label="Secciones" hidden>
+      <button data-view="clients">Alumnos</button>
+      <button data-view="catalog">Rutinas</button>
+      <button data-view="floor">Piso</button>
+      <button data-view="history">Historial</button>
+    </nav>
+    <main id="main"></main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+<script>
+globalThis.BREAKERS_CATALOG = [
+  {
+    "id": "plantilla-1",
+    "name": "ULPPL 5 Días • Presencial · 01",
+    "days": [
+      {
+        "id": "dia-1-1",
+        "label": "Lun • Upper",
+        "exercises": [
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-de-banca-plano-en-smith",
+            "name": "Press de Banca Plano en Smith",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-t",
+            "name": "Remo T",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "laterales-con-mancuernas",
+            "name": "Laterales con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-barra-w-pesado",
+            "name": "Extensiones de Tríceps con Barra W Pesado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-sentado-con-mancuernas-con-giro",
+            "name": "Curl de Bíceps Sentado con Mancuernas con Giro",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-1-2",
+        "label": "Mar • Legs",
+        "exercises": [
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "2x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "bulgaras-con-mancuernas",
+            "name": "Búlgaras con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "2x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-sentado",
+            "name": "Curl de Isquiotibiales Sentado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-1-3",
+        "label": "Mié • Push",
+        "exercises": [
+          {
+            "exerciseId": "press-plano-con-mancuernas",
+            "name": "Press Plano con Mancuernas",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "flys-en-polea",
+            "name": "Flys en Polea",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-militar-de-pie-con-mancuernas",
+            "name": "Press Militar de Pie con Mancuernas",
+            "target": "2x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 2
+          },
+          {
+            "exerciseId": "elevaciones-laterales",
+            "name": "Elevaciones Laterales",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "rompecraneos",
+            "name": "Rompecráneos",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-unilateral",
+            "name": "Extensiones de Tríceps Unilateral",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "reverse-crunches-abs",
+            "name": "Reverse Crunches [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-1-4",
+        "label": "Jue • Pull",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda-ancho",
+            "name": "Remo Gironda Ancho",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "pullover-en-polea",
+            "name": "Pullover en Polea",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "facepull",
+            "name": "Facepull",
+            "target": "3x10-15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-sentado-con-giro",
+            "name": "Curl de Bíceps Sentado con Giro",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo",
+            "name": "Curl Martillo",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-1-5",
+        "label": "Vie • Legs",
+        "exercises": [
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "2x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "sentadilla-en-smith",
+            "name": "Sentadilla en Smith",
+            "target": "2x6-8",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 2
+          },
+          {
+            "exerciseId": "desplantes-en-smith",
+            "name": "Desplantes en Smith",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-tumbado",
+            "name": "Curl de Isquiotibiales Tumbado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-2",
+    "name": "ULPPL 5 Días • Prioridad Hombro · 02",
+    "days": [
+      {
+        "id": "dia-2-1",
+        "label": "Lun • Upper",
+        "exercises": [
+          {
+            "exerciseId": "elevaciones-laterales-con-mancuernas-dropset",
+            "name": "Elevaciones Laterales con Mancuernas [DROPSET]",
+            "target": "4x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 4
+          },
+          {
+            "exerciseId": "press-inclinado-en-smith",
+            "name": "Press Inclinado en Smith",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-t",
+            "name": "Remo T",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-en-polea-con-barra-z",
+            "name": "Extensiones de Tríceps en Polea con Barra Z",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-inclinado-con-mancuernas",
+            "name": "Curl Inclinado con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "deadbug-core",
+            "name": "Deadbug [CORE]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-2-2",
+        "label": "Mar • Legs",
+        "exercises": [
+          {
+            "exerciseId": "hack",
+            "name": "Hack",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa-unilateral",
+            "name": "Prensa Unilateral",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "bulgaras-con-mancuernas",
+            "name": "Búlgaras con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-sentado",
+            "name": "Curl de Isquiotibiales Sentado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-2-3",
+        "label": "Mié • Pull",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-con-barra",
+            "name": "Jalón al Pecho con Barra",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-unilateral-en-polea",
+            "name": "Remo Unilateral en Polea",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda-ancho",
+            "name": "Remo Gironda Ancho",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "pullover-en-polea",
+            "name": "Pullover en Polea",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-a-la-cara",
+            "name": "Jalón a la Cara",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-con-mancuerna-inclinado",
+            "name": "Curl de Bíceps con Mancuerna Inclinado",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo-con-mancuernas-sentado",
+            "name": "Curl Martillo con Mancuernas Sentado",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abs",
+            "name": "Plancha [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-2-4",
+        "label": "Jue • Push",
+        "exercises": [
+          {
+            "exerciseId": "press-militar-con-mancuernas",
+            "name": "Press Militar con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-plano-maquina",
+            "name": "Press Plano Máquina",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "laterales-con-mancuernas",
+            "name": "Laterales con Mancuernas",
+            "target": "4x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 4
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-barra-por-arriba-de-la-cabeza",
+            "name": "Extensiones de Tríceps con Barra por Arriba de la Cabeza",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-unilateral-en-polea",
+            "name": "Extensiones de Tríceps Unilateral en Polea",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "crunches-90-abs",
+            "name": "Crunches 90° [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-2-5",
+        "label": "Vie • Legs",
+        "exercises": [
+          {
+            "exerciseId": "hip-thrust-en-maquina",
+            "name": "Hip Thrust en Máquina",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-acostado",
+            "name": "Curl de Isquiotibiales Acostado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps-unilateral",
+            "name": "Extensiones de Cuádriceps Unilateral",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-3",
+    "name": "PPL 6 Días · 03",
+    "days": [
+      {
+        "id": "dia-3-1",
+        "label": "Lun • Pull",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-con-barra",
+            "name": "Jalón al Pecho con Barra",
+            "target": "3x8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-t",
+            "name": "Remo T",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-unilateral-en-polea",
+            "name": "Remo Unilateral en Polea",
+            "target": "2x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 2
+          },
+          {
+            "exerciseId": "pullover",
+            "name": "Pullover",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-a-la-cara",
+            "name": "Jalón a la Cara",
+            "target": "4x10-15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 4
+          },
+          {
+            "exerciseId": "curl-mixto-sentado",
+            "name": "Curl Mixto Sentado",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo-en-polea",
+            "name": "Curl Martillo en Polea",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "reverse-crunches",
+            "name": "Reverse Crunches",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-3-2",
+        "label": "Mar • Push",
+        "exercises": [
+          {
+            "exerciseId": "press-inclinado-en-smith",
+            "name": "Press Inclinado en Smith",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-plano-con-mancuernas",
+            "name": "Press Plano con Mancuernas",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "laterales-con-mancuernas",
+            "name": "Laterales con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "rompecraneos",
+            "name": "Rompecráneos",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "extension-de-triceps-unilateral-pesado",
+            "name": "Extensión de Tríceps Unilateral Pesado",
+            "target": "3x8",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-3-3",
+        "label": "Mié • Lower",
+        "exercises": [
+          {
+            "exerciseId": "hack",
+            "name": "Hack",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "bulgaras-en-smith",
+            "name": "Búlgaras en Smith",
+            "target": "2x8-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 2
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-sentado",
+            "name": "Curl de Isquiotibiales Sentado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-3-4",
+        "label": "Jue • Pull",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho",
+            "name": "Jalón al Pecho",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda-ancho",
+            "name": "Remo Gironda Ancho",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-unilateral-alto",
+            "name": "Remo Unilateral Alto",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "pullover-c-c",
+            "name": "Pullover C/C",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo",
+            "name": "Curl Martillo",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-con-barra-en-polea",
+            "name": "Curl con Barra en Polea",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-3-5",
+        "label": "Vie • Push",
+        "exercises": [
+          {
+            "exerciseId": "press-militar-sentado-c-m",
+            "name": "Press Militar Sentado C/M",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-plano",
+            "name": "Press Plano",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "laterales-con-poleas",
+            "name": "Laterales con Poleas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-cerrado-en-smith",
+            "name": "Press Cerrado en Smith",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-katana",
+            "name": "Extensiones Katana",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-3-6",
+        "label": "Sáb • Lower",
+        "exercises": [
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "desplantes-en-smith",
+            "name": "Desplantes en Smith",
+            "target": "2x10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 2
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-tumbado",
+            "name": "Curl de Isquiotibiales Tumbado",
+            "target": "4x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 4
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-4",
+    "name": "Upper/Lower 5 Días • V-Taper · 04",
+    "days": [
+      {
+        "id": "dia-4-1",
+        "label": "Lun • Lower",
+        "exercises": [
+          {
+            "exerciseId": "hip-thrust-en-smith",
+            "name": "Hip Thrust en Smith",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "sentadilla-hack",
+            "name": "Sentadilla Hack",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-piernas-sentada",
+            "name": "Curl de Piernas Sentada",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "abducciones",
+            "name": "Abducciones",
+            "target": "2x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "elevaciones-de-talon-de-pie",
+            "name": "Elevaciones de Talón de Pie",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abdominal-abs",
+            "name": "Plancha Abdominal [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-4-2",
+        "label": "Mar • Upper",
+        "exercises": [
+          {
+            "exerciseId": "remo-unilateral-en-maquina",
+            "name": "Remo Unilateral en Máquina",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales",
+            "name": "Elevaciones Laterales",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-al-pecho-barra",
+            "name": "Jalón al Pecho Barra",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-en-maquina",
+            "name": "Press Inclinado en Máquina",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-mixto-subir-martillo-bajar-normal",
+            "name": "Curl Mixto Subir Martillo Bajar Normal",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-cuerda",
+            "name": "Extensiones de Tríceps con Cuerda",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "crunch-abdominal-en-polea-abs",
+            "name": "Crunch Abdominal en Polea [ABS]",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-4-3",
+        "label": "Mié • Lower",
+        "exercises": [
+          {
+            "exerciseId": "hiperextensiones-para-gluteo-con-pesita-rusa",
+            "name": "Hiperextensiones para Glúteo con Pesita Rusa",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "peso-muerto-rumano-con-mancuernas",
+            "name": "Peso Muerto Rumano con Mancuernas",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa-unilateral",
+            "name": "Prensa Unilateral",
+            "target": "2x20",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevacion-de-talones",
+            "name": "Elevación de Talones",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "pallof-press-en-polea-abs",
+            "name": "Pallof Press en Polea [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-4-4",
+        "label": "Jue • Upper",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-en-polea-con-cuerda",
+            "name": "Jalón al Pecho en Polea con Cuerda",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales-con-mancuernas-sentada",
+            "name": "Elevaciones Laterales con Mancuernas Sentada",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-a-la-cara-abierto",
+            "name": "Jalón a la Cara Abierto",
+            "target": "3x8-15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-mixto",
+            "name": "Curl Mixto",
+            "target": "3x6-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-cuerda",
+            "name": "Extensiones de Tríceps con Cuerda",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "mountain-climbers-abs",
+            "name": "Mountain Climbers [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-4-5",
+        "label": "Vie • Lower",
+        "exercises": [
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-piernas-tumbada",
+            "name": "Curl de Piernas Tumbada",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "abducciones",
+            "name": "Abducciones",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-de-talon-de-pie",
+            "name": "Elevaciones de Talón de Pie",
+            "target": "4x10-14",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          },
+          {
+            "exerciseId": "elevaciones-de-rodillas-en-banco-inclinado-abs",
+            "name": "Elevaciones de Rodillas en Banco Inclinado [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-5",
+    "name": "ULPPL 5 Días • Bloque 1.0 · 05",
+    "days": [
+      {
+        "id": "dia-5-1",
+        "label": "Lun • Upper",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-con-barra",
+            "name": "Jalón al Pecho con Barra",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-t",
+            "name": "Remo T",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales-con-mancuernas",
+            "name": "Elevaciones Laterales con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "rompecraneos",
+            "name": "Rompecráneos",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-con-mancuernas-con-giro",
+            "name": "Curl de Bíceps con Mancuernas con Giro",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abs",
+            "name": "Plancha [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-5-2",
+        "label": "Mar • Legs",
+        "exercises": [
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "hack",
+            "name": "Hack",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa-unilateral-para-gluteo",
+            "name": "Prensa Unilateral para Glúteo",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-sentado",
+            "name": "Curl de Isquiotibiales Sentado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "4x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-5-3",
+        "label": "Mié • Push",
+        "exercises": [
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "2x6-8",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 2
+          },
+          {
+            "exerciseId": "press-plano-en-smith",
+            "name": "Press Plano en Smith",
+            "target": "2x6-8",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 2
+          },
+          {
+            "exerciseId": "peck-deck",
+            "name": "Peck Deck",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "laterales-con-mancuernas-en-y",
+            "name": "Laterales con Mancuernas en Y",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-barra-w-pesado",
+            "name": "Extensiones de Tríceps con Barra W Pesado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-katana-en-polea",
+            "name": "Extensiones de Tríceps Katana en Polea",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "crunches-90-abs",
+            "name": "Crunches 90° [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-5-4",
+        "label": "Jue • Pull",
+        "exercises": [
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda-ancho",
+            "name": "Remo Gironda Ancho",
+            "target": "2x6-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 2
+          },
+          {
+            "exerciseId": "remo-bajo-en-maquina",
+            "name": "Remo Bajo en Máquina",
+            "target": "2x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 2
+          },
+          {
+            "exerciseId": "remo-unilateral-en-polea",
+            "name": "Remo Unilateral en Polea",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "pullover-en-polea",
+            "name": "Pullover en Polea",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-con-barra-recta-recargado-en-pared",
+            "name": "Curl de Bíceps con Barra Recta Recargado en Pared",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo-con-mancuernas-sentado",
+            "name": "Curl Martillo con Mancuernas Sentado",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abs",
+            "name": "Plancha [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-5-5",
+        "label": "Vie • Legs",
+        "exercises": [
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x6-8",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "hip-thrust-en-maquina",
+            "name": "Hip Thrust en Máquina",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-isquiotibiales-sentado",
+            "name": "Curl de Isquiotibiales Sentado",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-6",
+    "name": "Upper/Lower 4 Días • Bloque 4 Sem · 06",
+    "days": [
+      {
+        "id": "dia-6-1",
+        "label": "Day 1 • Lower",
+        "exercises": [
+          {
+            "exerciseId": "hack",
+            "name": "Hack",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "hip-thrust-en-maquina-o-smith",
+            "name": "Hip Thrust en Máquina o Smith",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-piernas-sentada",
+            "name": "Curl de Piernas Sentada",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores",
+            "name": "Aductores",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-de-talon",
+            "name": "Elevaciones de Talón",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "crunch-abs",
+            "name": "Crunch [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-6-2",
+        "label": "Day 2 • Upper",
+        "exercises": [
+          {
+            "exerciseId": "dominadas-negativas",
+            "name": "Dominadas Negativas",
+            "target": "3xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "dominadas-con-liga",
+            "name": "Dominadas con Liga",
+            "target": "3xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-en-hammer",
+            "name": "Press Inclinado en Hammer",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Hammer",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales-con-mancuernas",
+            "name": "Elevaciones Laterales con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-barra",
+            "name": "Extensiones de Tríceps con Barra",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-inclinado-con-mancuernas",
+            "name": "Curl de Bíceps Inclinado con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-6-3",
+        "label": "Day 3 • Lower",
+        "exercises": [
+          {
+            "exerciseId": "peso-muerto-rumano-con-mancuernas",
+            "name": "Peso Muerto Rumano con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "bulgaras-en-smith",
+            "name": "Búlgaras en Smith",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-piernas-sentada",
+            "name": "Curl de Piernas Sentada",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "abducciones",
+            "name": "Abducciones",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevacion-de-talones-de-pie",
+            "name": "Elevación de Talones de Pie",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abs",
+            "name": "Plancha [ABS]",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-6-4",
+        "label": "Day 4 • Upper",
+        "exercises": [
+          {
+            "exerciseId": "remo",
+            "name": "Remo",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-con-mancuernas-sentada",
+            "name": "Press Inclinado con Mancuernas Sentada",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-unilateral-en-polea",
+            "name": "Remo Unilateral en Polea",
+            "target": "3x10-15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-en-polea",
+            "name": "Curl de Bíceps en Polea",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "rompecraneos",
+            "name": "Rompecráneos",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-7",
+    "name": "Full Body 3 Días · 07",
+    "days": [
+      {
+        "id": "dia-7-1",
+        "label": "Día 1 • Full",
+        "exercises": [
+          {
+            "exerciseId": "hip-thrust-en-smith",
+            "name": "Hip Thrust en Smith",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "prensa",
+            "name": "Prensa",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-al-pecho-ancho",
+            "name": "Jalón al Pecho Ancho",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-militar-con-mancuernas",
+            "name": "Press Militar con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "patada-de-gluteo-en-polea-baja",
+            "name": "Patada de Glúteo en Polea Baja",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-con-cuerda",
+            "name": "Extensiones de Tríceps con Cuerda",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "abdominales-en-banco-inclinado",
+            "name": "Abdominales en Banco Inclinado",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "dia-7-2",
+        "label": "Día 2 • Full",
+        "exercises": [
+          {
+            "exerciseId": "peso-muerto-rumano-con-mancuernas",
+            "name": "Peso Muerto Rumano con Mancuernas",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-t",
+            "name": "Remo T",
+            "target": "3x6-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-piernas-sentada",
+            "name": "Curl de Piernas Sentada",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales",
+            "name": "Elevaciones Laterales",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x10-15",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abdominal",
+            "name": "Plancha Abdominal",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-7-3",
+        "label": "Día 3 • Full",
+        "exercises": [
+          {
+            "exerciseId": "desplantes-en-smith",
+            "name": "Desplantes en Smith",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "hip-thrust-en-smith",
+            "name": "Hip Thrust en Smith",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda",
+            "name": "Remo Gironda",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "abducciones",
+            "name": "Abducciones",
+            "target": "3x10-14",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "facepull",
+            "name": "Facepull",
+            "target": "3x8-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-en-polea-y-con-barra",
+            "name": "Curl de Bíceps en Polea y con Barra",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-abdominal-en-polea",
+            "name": "Curl Abdominal en Polea",
+            "target": "4xFallo",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-8",
+    "name": "Athlete-Aesthetic 4 Días • Básquetbol Pro · 08",
+    "days": [
+      {
+        "id": "dia-8-1",
+        "label": "Lun • Pierna A",
+        "exercises": [
+          {
+            "exerciseId": "seated-box-jumps",
+            "name": "Seated Box Jumps",
+            "target": "3x3-5",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "trap-bar-deadlift-top-bos",
+            "name": "Trap Bar Deadlift Top+BOS",
+            "target": "2x6-10",
+            "unit": "kg",
+            "equipment": "Barra",
+            "count": 2
+          },
+          {
+            "exerciseId": "sentadilla-bulgara-con-mancuernas",
+            "name": "Sentadilla Búlgara con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps-isometria-2s",
+            "name": "Extensiones de Cuádriceps Isometría 2s",
+            "target": "3x12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "tip-toe-farmer-s-walk",
+            "name": "Tip-Toe Farmer's Walk",
+            "target": "3x30m",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-8-2",
+        "label": "Mar • Torso A",
+        "exercises": [
+          {
+            "exerciseId": "med-ball-chest-pass",
+            "name": "Med Ball Chest Pass",
+            "target": "3x6",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "dominadas-pronas-lastradas",
+            "name": "Dominadas Pronas Lastradas",
+            "target": "2x6-10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 2
+          },
+          {
+            "exerciseId": "press-inclinado-con-mancuernas",
+            "name": "Press Inclinado con Mancuernas",
+            "target": "2x6-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 2
+          },
+          {
+            "exerciseId": "remo-soporte-pecho",
+            "name": "Remo Soporte Pecho",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales-en-polea",
+            "name": "Elevaciones Laterales en Polea",
+            "target": "4x15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 4
+          },
+          {
+            "exerciseId": "extension-triceps-cuerda",
+            "name": "Extensión Tríceps Cuerda",
+            "target": "3x12",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-8-3",
+        "label": "Jue • Pierna B",
+        "exercises": [
+          {
+            "exerciseId": "weighted-db-pogo-jumps",
+            "name": "Weighted DB Pogo Jumps",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "depth-jumps-45cm",
+            "name": "Depth Jumps 45cm",
+            "target": "3x3",
+            "unit": "kg",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "peso-muerto-rumano-con-barra",
+            "name": "Peso Muerto Rumano con Barra",
+            "target": "2x6-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 2
+          },
+          {
+            "exerciseId": "hip-thrust-en-maquina",
+            "name": "Hip Thrust en Máquina",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-femoral-sentado",
+            "name": "Curl Femoral Sentado",
+            "target": "3x12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-8-4",
+        "label": "Vie • Torso B",
+        "exercises": [
+          {
+            "exerciseId": "press-militar-con-barra",
+            "name": "Press Militar con Barra",
+            "target": "2x6-10",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 2
+          },
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "fondos-en-paralelas",
+            "name": "Fondos en Paralelas",
+            "target": "3x8",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "face-pulls",
+            "name": "Face Pulls",
+            "target": "4x15-20",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 4
+          },
+          {
+            "exerciseId": "curl-inclinado-press-frances",
+            "name": "Curl Inclinado + Press Francés",
+            "target": "3x12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plantilla-9",
+    "name": "Torso / Pierna 4 Días · 09",
+    "days": [
+      {
+        "id": "dia-9-1",
+        "label": "Lun • Torso A",
+        "exercises": [
+          {
+            "exerciseId": "press-inclinado-en-smith",
+            "name": "Press Inclinado en Smith",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Smith",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-con-apoyo-al-pecho",
+            "name": "Remo con Apoyo al Pecho",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "jalon-al-pecho-neutro",
+            "name": "Jalón al Pecho Neutro",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "elevaciones-laterales-con-mancuernas",
+            "name": "Elevaciones Laterales con Mancuernas",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-triceps-en-polea",
+            "name": "Extensiones de Tríceps en Polea",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-de-biceps-con-mancuernas",
+            "name": "Curl de Bíceps con Mancuernas",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-9-2",
+        "label": "Mar • Pierna A",
+        "exercises": [
+          {
+            "exerciseId": "prensa-45",
+            "name": "Prensa 45°",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-femoral-sentado",
+            "name": "Curl Femoral Sentado",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "extensiones-de-cuadriceps",
+            "name": "Extensiones de Cuádriceps",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "hip-thrust-en-maquina",
+            "name": "Hip Thrust en Máquina",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-de-pie",
+            "name": "Pantorrilla de Pie",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "plancha-abdominal",
+            "name": "Plancha Abdominal",
+            "target": "3x45s",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-9-3",
+        "label": "Jue • Torso B",
+        "exercises": [
+          {
+            "exerciseId": "press-plano-con-mancuernas",
+            "name": "Press Plano con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "remo-gironda-ancho",
+            "name": "Remo Gironda Ancho",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "press-militar-en-maquina",
+            "name": "Press Militar en Máquina",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "facepull-en-polea",
+            "name": "Facepull en Polea",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "Polea",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-martillo",
+            "name": "Curl Martillo",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "rompecraneos",
+            "name": "Rompecráneos",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Barra",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dia-9-4",
+        "label": "Vie • Pierna B",
+        "exercises": [
+          {
+            "exerciseId": "peso-muerto-rumano-con-mancuernas",
+            "name": "Peso Muerto Rumano con Mancuernas",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Mancuernas",
+            "count": 3
+          },
+          {
+            "exerciseId": "sentadilla-hack",
+            "name": "Sentadilla Hack",
+            "target": "3x8-10",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "curl-femoral-tumbado",
+            "name": "Curl Femoral Tumbado",
+            "target": "3x10-12",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "aductores-en-maquina",
+            "name": "Aductores en Máquina",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "Máq. Roja",
+            "count": 3
+          },
+          {
+            "exerciseId": "pantorrilla-sentado",
+            "name": "Pantorrilla Sentado",
+            "target": "3x12-15",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          },
+          {
+            "exerciseId": "reverse-crunches",
+            "name": "Reverse Crunches",
+            "target": "3x15",
+            "unit": "lbs",
+            "equipment": "",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  }
+];
+
+globalThis.BreakersDomain = (() => {
+  function string(value, max, required = false) {
+    const text = typeof value === 'string' ? value.trim() : '';
+    if ((required && !text) || text.length > max) throw new Error('Revisa los campos de texto.');
+    return text;
+  }
+
+  function id(value) {
+    if (typeof value !== 'string' || !/^[a-z0-9-]{1,150}$/i.test(value)) throw new Error('Identificador inválido.');
+    return value;
+  }
+
+  function array(value, max, min = 0) {
+    if (!Array.isArray(value) || value.length > max || value.length < min) throw new Error('Revisa la cantidad de días, ejercicios o series.');
+    return value;
+  }
+
+  function number(value, max, whole = false) {
+    if (value === '' || value == null) return null;
+    const text = String(value).trim().replace(',', '.');
+    const parsed = Number(text);
+    if (!/^\d+(?:\.\d+)?$/.test(text) || parsed > max || (whole && !Number.isInteger(parsed))) {
+      throw new Error(whole ? 'Ingresa un valor entero válido.' : 'Ingresa un peso válido.');
+    }
+    return parsed;
+  }
+
+  function unit(value) {
+    if (!['kg', 'lbs'].includes(value)) throw new Error('Selecciona kg o lb.');
+    return value;
+  }
+
+  function date(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error('Fecha inválida.');
+    const parsed = new Date(value + 'T00:00:00Z');
+    if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== value) throw new Error('Fecha inválida.');
+    return value;
+  }
+
+  function exerciseKey(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 150);
+  }
+
+  function plan(value) {
+    const days = array(value.days, 14, 1).map(day => ({
+      id: id(day.id),
+      label: string(day.label, 90, true),
+      exercises: array(day.exercises, 30, 1).map(exercise => ({
+        exerciseId: id(exercise.exerciseId),
+        name: string(exercise.name, 120, true),
+        target: string(exercise.target, 80),
+        unit: unit(exercise.unit),
+        equipment: string(exercise.equipment, 80),
+        count: number(exercise.count, 20, true) || 1
+      }))
+    }));
+    if (new Set(days.map(day => day.id)).size !== days.length) throw new Error('Hay días repetidos.');
+    const result = {id: id(value.id), name: string(value.name, 100, true), days};
+    if (JSON.stringify(result).length > 44000) throw new Error('Divide la rutina en dos plantillas más pequeñas.');
+    return result;
+  }
+
+  function version(value) {
+    if (!Number.isInteger(value) || value < 0) throw new Error('Versión inválida.');
+    return value;
+  }
+
+  function client(value) {
+    return {
+      id: id(value.id),
+      name: string(value.name, 120, true),
+      notes: string(value.notes, 1000),
+      active: value.active !== false,
+      assignment: value.assignment ? plan(value.assignment) : null,
+      revision: version(value.revision)
+    };
+  }
+
+  function template(value) {
+    return {...plan(value), revision: version(value.revision), archived: value.archived === true};
+  }
+
+  function session(value) {
+    const rows = array(value.rows, 600, 1).map(row => {
+      const weight = number(row.weight, 10000);
+      const reps = number(row.reps, 100000, true);
+      const set = number(row.set, 20, true);
+      const position = number(row.position, 30, true);
+      const metric = row.metric === 'seg' ? 'seg' : 'reps';
+      if (!set || !position || (weight === null && reps === null && !row.done)) throw new Error('Captura una serie válida.');
+      return {
+        exerciseId: id(row.exerciseId),
+        exercise: string(row.exercise, 120, true),
+        position,
+        set,
+        weight,
+        reps,
+        metric,
+        done: row.done === true,
+        unit: unit(row.unit),
+        equipment: string(row.equipment, 80)
+      };
+    });
+    const keys = new Set(rows.map(row => row.position + ':' + row.set));
+    if (keys.size !== rows.length) throw new Error('Hay series repetidas.');
+    return {
+      id: id(value.id),
+      clientId: id(value.clientId),
+      assignmentId: id(value.assignmentId),
+      dayId: id(value.dayId),
+      date: date(value.date),
+      notes: string(value.notes, 1000),
+      rows
+    };
+  }
+
+  function assertRevision(previous, candidate) {
+    if ((previous?.revision || 0) !== candidate.revision) {
+      throw new Error('El registro cambió en otro dispositivo. Recarga antes de editarlo.');
+    }
+  }
+
+  function sessionAgainstClient(entry, person) {
+    if (!person?.active || person.assignment?.id !== entry.assignmentId) throw new Error('La rutina activa cambió. Actualiza la ficha antes de continuar.');
+    const day = person.assignment.days.find(item => item.id === entry.dayId);
+    if (!day) throw new Error('El día de rutina ya no está disponible.');
+    for (const row of entry.rows) {
+      const exercise = day.exercises[row.position - 1];
+      if (!exercise || exercise.exerciseId !== row.exerciseId || exercise.name !== row.exercise) {
+        throw new Error('Los ejercicios cambiaron. Usa la rutina activa para capturar la sesión.');
+      }
+    }
+    return {...entry, clientName: person.name, day: day.label, savedAt: new Date().toISOString()};
+  }
+
+  function historyPage(entries, filters = {}) {
+    const exerciseId = filters.exerciseId ? id(filters.exerciseId) : '';
+    const clientId = filters.clientId ? id(filters.clientId) : '';
+    const from = filters.from ? date(filters.from) : '';
+    const to = filters.to ? date(filters.to) : '';
+    if (from && to && from > to) throw new Error('La fecha inicial debe ser anterior a la final.');
+    const offset = number(filters.offset, 1000000, true) || 0;
+    const matching = entries.filter(entry => (!clientId || entry.clientId === clientId) &&
+      (!from || entry.date >= from) && (!to || entry.date <= to) &&
+      (!exerciseId || entry.rows.some(row => row.exerciseId === exerciseId)));
+    matching.sort((a, b) => b.date.localeCompare(a.date) || b.savedAt.localeCompare(a.savedAt));
+    return {entries: matching.slice(offset, offset + 20), more: matching.length > offset + 20};
+  }
+
+  return {assertRevision, client, exerciseKey, historyPage, session, sessionAgainstClient, template};
+})();
+
+globalThis.BreakersStore = (() => {
+  const KEY = 'breakers-admin.demo.v1';
+  const PASS = 'breakers-demo';
+  const validation = globalThis.BreakersDomain;
+
+  function initialDemo() {
+    const templates = structuredClone(globalThis.BREAKERS_CATALOG).map(template => ({...template, revision: 1}));
+    return {
+      templates,
+      sessions: [],
+      clients: [{id: 'demo-alumno', name: 'Alex · Alumno de muestra', notes: '', active: true,
+        assignment: {...structuredClone(templates[8]), id: 'demo-asignacion'}, revision: 1}]
+    };
+  }
+
+  function demo() {
+    let authorized = false;
+    return async (action, input) => {
+      if (action === 'login') {
+        if (input.password !== PASS) throw new Error('Contraseña incorrecta.');
+        authorized = true;
+        return {demo: true};
+      }
+      if (action === 'logout') {
+        authorized = false;
+        return;
+      }
+      if (!authorized) throw new Error('Inicia sesión de nuevo.');
+      const raw = localStorage.getItem(KEY);
+      const state = raw ? JSON.parse(raw) : initialDemo();
+      if (action === 'bootstrap') return {clients: state.clients, templates: state.templates};
+      if (action === 'history') return validation.historyPage(state.sessions, input);
+      if (action === 'saveSession') {
+        const entry = validation.session(input);
+        const previous = state.sessions.find(session => session.id === entry.id);
+        if (previous) return previous;
+        const saved = validation.sessionAgainstClient(entry, state.clients.find(client => client.id === entry.clientId));
+        state.sessions.push(saved);
+        localStorage.setItem(KEY, JSON.stringify(state));
+        return saved;
+      }
+      const collection = action === 'saveClient' ? state.clients : state.templates;
+      if (action !== 'saveClient' && action !== 'saveTemplate') throw new Error('Operación desconocida.');
+      const row = action === 'saveClient' ? validation.client(input) : validation.template(input);
+      const index = collection.findIndex(candidate => candidate.id === row.id);
+      validation.assertRevision(collection[index], row);
+      row.revision += 1;
+      if (index < 0) collection.push(row);
+      else collection[index] = row;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      return row;
+    };
+  }
+
+  function native() {
+    return payload => new Promise((resolve, reject) => {
+      globalThis.google.script.run.withSuccessHandler(resolve)
+        .withFailureHandler(() => reject(new Error('No se pudo contactar a Google. Intenta de nuevo.')))
+        .callApi(payload);
+    });
+  }
+
+  function http(endpoint) {
+    return async payload => {
+      let result;
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+          body: JSON.stringify(payload),
+          credentials: 'omit',
+          signal: AbortSignal.timeout(25000)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        result = await response.json();
+      } catch {
+        throw new Error('No se pudo contactar a Google. Puedes abrir el acceso directo de Google.');
+      }
+      return result;
+    };
+  }
+
+  function cloud(transport) {
+    let token = '';
+    return async (action, data) => {
+      const result = await transport({action, token, data: data ?? null});
+      if (!result?.ok) throw new Error(result?.error || 'No se pudo completar la operación.');
+      if (action === 'login') token = result.data.token;
+      if (action === 'logout') token = '';
+      return result.data;
+    };
+  }
+
+  return {demo, cloud, native, http, demoPassword: PASS};
+})();
+
+(() => {
+  const main = document.querySelector('#main');
+  const nav = document.querySelector('#nav');
+  const mode = document.querySelector('#mode');
+  const logout = document.querySelector('#logout');
+  const editor = document.querySelector('#editor');
+  const notice = document.querySelector('#notice');
+  const catalog = globalThis.BREAKERS_CATALOG;
+  const domain = globalThis.BreakersDomain;
+  const store = globalThis.BreakersStore;
+  const native = Boolean(globalThis.google?.script?.run);
+  const endpoint = /^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/|macros\/)s\/[\w-]+\/exec$/.test(globalThis.BREAKERS_ENDPOINT)
+    ? globalThis.BREAKERS_ENDPOINT : '';
+  const calls = {
+    demo: store.demo(),
+    cloud: native ? store.cloud(store.native()) : endpoint ? store.cloud(store.http(endpoint)) : null
+  };
+  const state = {
+    access: native || endpoint ? 'cloud' : 'demo', logged: false, view: 'clients',
+    clients: [], templates: [], clientId: '', dayId: '', date: localDate(),
+    filters: {clientId: '', exerciseId: '', from: '', to: '', offset: 0}
+  };
+  const unsaved = new Map();
+  let requestId = 0;
+  let noticeTimer;
+  const html = value => String(value ?? '').replace(/[&<>"']/g, character =>
+    ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[character]);
+  const uuid = () => crypto.randomUUID();
+  const api = (action, data) => calls[state.access](action, data);
+  const unitLabel = unit => unit === 'lbs' ? 'lb' : 'kg';
+
+  function localDate() {
+    const now = new Date();
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(value => String(value).padStart(2, '0')).join('-');
+  }
+
+  function show(message, error = false) {
+    clearTimeout(noticeTimer);
+    notice.textContent = message;
+    notice.toggleAttribute('data-error', error);
+    notice.hidden = false;
+    noticeTimer = setTimeout(() => { notice.hidden = true; }, error ? 9000 : 4000);
+  }
+
+  function failed(error) {
+    show(error.message || 'Ocurrió un error.', true);
+  }
+
+  function options(items, value, blank) {
+    const first = blank === undefined ? '' : '<option value="">' + html(blank) + '</option>';
+    return first + items.map(item => `<option value="${html(item.id)}"${item.id === value ? ' selected' : ''}>${html(item.name)}</option>`).join('');
+  }
+
+  function heading(title, text, action = '') {
+    return `<div class="section-head"><div><h1>${html(title)}</h1><p class="muted">${html(text)}</p></div>${action}</div>`;
+  }
+
+  function empty(message) {
+    return `<div class="empty">${html(message)}</div>`;
+  }
+
+  function activeClients() {
+    return state.clients.filter(client => client.active);
+  }
+
+  function update(records, item) {
+    const idx = records.findIndex(row => row.id === item.id);
+    if (idx < 0) records.push(item);
+    else records[idx] = item;
+  }
+
+  async function reload() {
+    const data = await api('bootstrap');
+    state.clients = data.clients;
+    state.templates = data.templates;
+  }
+
+  function renderLogin() {
+    nav.hidden = true;
+    logout.hidden = true;
+    mode.textContent = '';
+    const demo = state.access === 'demo';
+    main.innerHTML = `<section class="login">
+      <h1>Acceso del entrenador</h1>
+      <div class="panel stack">
+        ${demo ? '<span class="pill">Modo demostración</span><p class="muted">Usa datos de prueba. Los cambios se guardan en este navegador.</p>' : '<p class="muted">Las sesiones se guardan en Google Sheets.</p>'}
+        <form class="stack" id="login">
+          <label>Contraseña<input type="password" name="password" maxlength="256" required autocomplete="current-password"></label>
+          <button class="primary">Entrar</button>
+          <p class="error" role="alert" hidden></p>
+        </form>
+        ${demo ? `<p class="muted">Contraseña de prueba <strong>${store.demoPassword}</strong></p>` : ''}
+        ${endpoint && !native ? `<div class="actions"><a class="button quiet" href="${html(endpoint)}">Abrir en Google</a><button type="button" class="quiet" id="switch-mode">${demo ? 'Conectar a Sheets' : 'Probar demo'}</button></div>` : ''}
+      </div>
+    </section>`;
+    main.querySelector('#switch-mode')?.addEventListener('click', () => {
+      state.access = demo ? 'cloud' : 'demo';
+      renderLogin();
+    });
+    main.querySelector('#login').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.target;
+      const button = form.querySelector('button');
+      button.disabled = true;
+      try {
+        await api('login', {password: form.elements.password.value});
+        await reload();
+        state.logged = true;
+        render();
+      } catch (error) {
+        const status = form.querySelector('.error');
+        status.textContent = error.message;
+        status.hidden = false;
+        button.disabled = false;
+      }
+    });
+  }
+
+  function reset() {
+    requestId++;
+    state.logged = false;
+    state.clients = [];
+    state.templates = [];
+    state.clientId = '';
+    state.dayId = '';
+    state.date = localDate();
+    state.filters = {clientId: '', exerciseId: '', from: '', to: '', offset: 0};
+    state.view = 'clients';
+    if (editor.open) editor.close();
+    renderLogin();
+  }
+
+  function render() {
+    requestId++;
+    nav.hidden = false;
+    logout.hidden = false;
+    mode.textContent = state.access === 'demo' ? 'Demo local' : 'Google Sheets';
+    for (const button of nav.querySelectorAll('button')) {
+      if (button.dataset.view === state.view) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    ({clients: renderClients, catalog: renderCatalog, floor: renderFloor, history: renderHistory})[state.view]();
+  }
+
+  function go(view) {
+    state.view = view;
+    render();
+  }
+
+  function renderClients() {
+    const cards = [...state.clients].sort((a, b) => Number(b.active) - Number(a.active) || a.name.localeCompare(b.name, 'es')).map(client => `
+      <article class="panel stack">
+        <div><h2>${html(client.name)}</h2><p class="muted">${html(client.assignment?.name || 'Sin rutina asignada')}${client.active ? '' : ' · Archivado'}</p></div>
+        ${client.notes ? `<p class="muted">${html(client.notes)}</p>` : ''}
+        <div class="actions">
+          ${client.active && client.assignment ? `<button class="primary" data-floor="${html(client.id)}">Ir a Piso</button>` : ''}
+          <button data-client="${html(client.id)}">Editar ficha</button>
+          <button class="quiet" data-history="${html(client.id)}">Historial</button>
+        </div>
+      </article>`).join('');
+    main.innerHTML = heading('Alumnos', 'Gestiona las fichas y asigna una rutina a cada alumno.', '<button id="add-client" class="primary">+ Nuevo alumno</button>') +
+      (cards ? `<div class="grid">${cards}</div>` : empty('Todavía no hay alumnos. Crea la primera ficha.'));
+    main.querySelector('#add-client').onclick = () => editClient();
+    main.querySelectorAll('[data-client]').forEach(button => {
+      button.onclick = () => editClient(state.clients.find(item => item.id === button.dataset.client));
+    });
+    main.querySelectorAll('[data-floor]').forEach(button => {
+      button.onclick = () => { state.clientId = button.dataset.floor; state.dayId = ''; go('floor'); };
+    });
+    main.querySelectorAll('[data-history]').forEach(button => {
+      button.onclick = () => { state.filters = {...state.filters, clientId: button.dataset.history, offset: 0}; go('history'); };
+    });
+  }
+
+  function openEditor(title, content) {
+    if (editor.open) editor.close();
+    editor.innerHTML = `<div class="dialog-head"><h2 id="editor-title">${html(title)}</h2><button type="button" class="quiet" id="close-editor" aria-label="Cerrar">✕</button></div>${content}`;
+    editor.querySelector('#close-editor').onclick = () => editor.close();
+    editor.showModal();
+  }
+
+  function editClient(client) {
+    const item = client || {id: uuid(), name: '', notes: '', assignment: null, active: true, revision: 0};
+    const available = state.templates.filter(template => !template.archived);
+    openEditor(client ? 'Editar alumno' : 'Nuevo alumno', `<form id="client-form" class="stack">
+      <label>Nombre<input name="name" value="${html(item.name)}" required maxlength="120" autocomplete="off"></label>
+      <label>Notas<textarea name="notes" maxlength="1000">${html(item.notes)}</textarea></label>
+      <label>${item.assignment ? 'Cambiar rutina' : 'Asignar rutina'}<select name="template">${options(available, '', item.assignment ? 'Conservar rutina actual' : 'Elegir después')}</select></label>
+      ${item.assignment ? `<p class="muted">Rutina actual: ${html(item.assignment.name)}</p>` : ''}
+      <label class="checkline"><input name="active" type="checkbox"${item.active ? ' checked' : ''}> Alumno activo</label>
+      <p class="error" role="alert" hidden></p>
+      <div class="actions end">${item.assignment ? '<button type="button" class="quiet" id="personalize">Personalizar rutina</button>' : ''}<button class="primary">Guardar alumno</button></div>
+    </form>`);
+    editor.querySelector('#personalize')?.addEventListener('click', () => editPlan(item.assignment, item));
+    const form = editor.querySelector('form');
+    form.onsubmit = event => {
+      event.preventDefault();
+      saveForm(form, async () => {
+        const template = available.find(row => row.id === form.elements.template.value);
+        const assignment = template ? {...structuredClone(template), id: uuid()} : item.assignment;
+        const saved = await api('saveClient', {...item, name: form.elements.name.value,
+          notes: form.elements.notes.value, active: form.elements.active.checked, assignment});
+        update(state.clients, saved);
+      }, 'Alumno guardado');
+    };
+  }
+
+  async function saveForm(form, work, success) {
+    const button = form.querySelector('button.primary');
+    const errorBox = form.querySelector('.error');
+    button.disabled = true;
+    try {
+      await work();
+      editor.close();
+      render();
+      show(success);
+    } catch (error) {
+      errorBox.textContent = error.message;
+      errorBox.hidden = false;
+      button.disabled = false;
+    }
+  }
+
+  function renderCatalog() {
+    const cards = state.templates.map(template => `<details>
+      <summary>${html(template.name)} · ${template.days.length} días${template.archived ? ' · Archivada' : ''}</summary>
+      <div class="stack">${template.days.map(day => `<div><h3>${html(day.label)}</h3>
+        <p class="muted">${day.exercises.map(exercise => html(exercise.name + (exercise.target ? ' ' + exercise.target : ''))).join(' · ')}</p></div>`).join('')}
+        <div class="actions"><button data-template="${html(template.id)}">Editar</button><button class="quiet" data-copy="${html(template.id)}">Duplicar</button></div>
+      </div></details>`).join('');
+    main.innerHTML = heading('Rutinas', 'Plantillas reutilizables para asignar a tus alumnos.', '<button id="add-template" class="primary">+ Nueva rutina</button>') +
+      (cards ? `<div class="stack">${cards}</div>` : empty('Crea una plantilla para empezar.'));
+    main.querySelector('#add-template').onclick = () => editPlan();
+    main.querySelectorAll('[data-template]').forEach(button => {
+      button.onclick = () => editPlan(state.templates.find(item => item.id === button.dataset.template));
+    });
+    main.querySelectorAll('[data-copy]').forEach(button => {
+      button.onclick = () => {
+        const old = state.templates.find(item => item.id === button.dataset.copy);
+        editPlan({...old, id: uuid(), name: (old.name + ' · Copia').slice(0, 100), archived: false, revision: 0});
+      };
+    });
+  }
+
+  function newExercise() {
+    return {name: '', target: '', count: 3, unit: 'lbs', equipment: ''};
+  }
+
+  function newDay(index) {
+    return {id: uuid(), label: 'Día ' + index, exercises: [newExercise()]};
+  }
+
+  function editPlan(template, client) {
+    const item = structuredClone(template || {id: uuid(), name: '', days: [newDay(1)], archived: false, revision: 0});
+    openEditor(client ? 'Personalizar rutina' : template?.revision ? 'Editar rutina' : 'Nueva rutina', `<form class="stack" id="plan-form">
+      <label>Nombre de la rutina<input name="name" maxlength="100" value="${html(item.name)}" required></label>
+      <datalist id="exercise-names"></datalist>
+      <div id="days" class="stack responsive-scroll"></div>
+      <div class="actions"><button type="button" id="add-day" class="quiet">+ Día</button></div>
+      ${client ? '<p class="muted">La personalización se aplica a las próximas sesiones de este alumno.</p>' :
+        `<label class="checkline"><input name="archived" type="checkbox"${item.archived ? ' checked' : ''}> Archivar plantilla</label>`}
+      <p class="error" role="alert" hidden></p>
+      <div class="actions end"><button class="primary">Guardar rutina</button></div>
+    </form>`);
+    const form = editor.querySelector('form');
+    const days = form.querySelector('#days');
+    const names = new Set([...catalog, ...state.templates].flatMap(plan => plan.days.flatMap(day => day.exercises.map(exercise => exercise.name))));
+    form.querySelector('datalist').innerHTML = [...names].sort((a, b) => a.localeCompare(b, 'es'))
+      .map(name => `<option value="${html(name)}"></option>`).join('');
+
+    function renderDays() {
+      days.innerHTML = item.days.map((day, index) => `<fieldset class="day-edit stack" data-day="${index}">
+        <legend>Día ${index + 1}</legend>
+        <label>Nombre del día<input data-day-label value="${html(day.label)}" maxlength="90" required></label>
+        ${day.exercises.map((exercise, position) => `<div class="exercise-edit" data-exercise="${position}">
+          <label>Ejercicio<input data-field="name" list="exercise-names" value="${html(exercise.name)}" maxlength="120" required></label>
+          <label>Objetivo<input data-field="target" value="${html(exercise.target)}" maxlength="80" placeholder="8–12 reps"></label>
+          <label>Series<input data-field="count" type="number" min="1" max="20" value="${html(exercise.count)}" required></label>
+          <label>Unidad<select data-field="unit">${options([{id: 'kg', name: 'kg'}, {id: 'lbs', name: 'lb'}], exercise.unit)}</select></label>
+          <button type="button" class="quiet danger" data-remove-exercise aria-label="Quitar ejercicio ${position + 1}"${day.exercises.length === 1 ? ' disabled' : ''}>×</button>
+        </div>`).join('')}
+        <div class="actions"><button type="button" class="quiet" data-add-exercise>+ Ejercicio</button>
+          <button type="button" class="quiet danger" data-remove-day${item.days.length === 1 ? ' disabled' : ''}>Quitar día</button></div>
+      </fieldset>`).join('');
+    }
+
+    function syncFields() {
+      item.name = form.elements.name.value;
+      if (!client) item.archived = form.elements.archived.checked;
+      for (const field of days.querySelectorAll('[data-day]')) {
+        const day = item.days[Number(field.dataset.day)];
+        day.label = field.querySelector('[data-day-label]').value;
+        for (const row of field.querySelectorAll('[data-exercise]')) {
+          const exercise = day.exercises[Number(row.dataset.exercise)];
+          for (const input of row.querySelectorAll('[data-field]')) exercise[input.dataset.field] = input.value;
+          exercise.exerciseId = domain.exerciseKey(exercise.name) || exercise.exerciseId || uuid();
+        }
+      }
+    }
+
+    renderDays();
+    form.querySelector('#add-day').onclick = () => {
+      if (item.days.length >= 14) return show('La rutina admite hasta 14 días.', true);
+      syncFields();
+      item.days.push(newDay(item.days.length + 1));
+      renderDays();
+      days.lastElementChild.querySelector('input').focus();
+    };
+    days.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      syncFields();
+      const index = Number(button.closest('[data-day]').dataset.day);
+      const day = item.days[index];
+      if (button.hasAttribute('data-add-exercise')) {
+        if (day.exercises.length >= 30) return show('El día admite hasta 30 ejercicios.', true);
+        day.exercises.push(newExercise());
+      } else if (button.hasAttribute('data-remove-exercise')) {
+        day.exercises.splice(Number(button.closest('[data-exercise]').dataset.exercise), 1);
+      } else if (button.hasAttribute('data-remove-day')) {
+        item.days.splice(index, 1);
+      }
+      renderDays();
+      if (button.hasAttribute('data-add-exercise')) {
+        days.querySelector(`[data-day="${index}"] [data-exercise="${day.exercises.length - 1}"] input`).focus();
+      }
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      syncFields();
+      saveForm(form, async () => {
+        if (client) {
+          const saved = await api('saveClient', {...client, assignment: {...item, id: uuid()}});
+          update(state.clients, saved);
+        } else {
+          const saved = await api('saveTemplate', item);
+          update(state.templates, saved);
+        }
+      }, 'Rutina guardada');
+    };
+  }
+
+  function draftKey(client, day) {
+    return ['breakers-admin.draft.v1', state.access, client.id, client.assignment.id, day.id, state.date].join(':');
+  }
+
+  function getDraft(key, day) {
+    if (unsaved.has(key)) return unsaved.get(key);
+    let stored;
+    try {
+      stored = JSON.parse(localStorage.getItem(key));
+    } catch {
+      stored = null;
+    }
+    const draft = stored?.version === 1 ? stored : {
+      version: 1, id: uuid(), notes: '', attempted: false,
+      exercises: day.exercises.map(exercise => ({
+        unit: exercise.unit, equipment: exercise.equipment,
+        sets: Array.from({length: exercise.count}, () => ({weight: '', reps: '', done: false}))
+      }))
+    };
+    unsaved.set(key, draft);
+    return draft;
+  }
+
+  function retainDraft(key, draft) {
+    try {
+      localStorage.setItem(key, JSON.stringify(draft));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function clearDraft(key) {
+    unsaved.delete(key);
+    try { localStorage.removeItem(key); } catch { /* The remote save has already completed. */ }
+  }
+
+  function metricFor(exercise) {
+    return /\d\s*(s|seg|sec)\b/i.test(exercise.target) ? 'seg' : 'reps';
+  }
+
+  function renderFloor() {
+    const clients = activeClients().filter(item => item.assignment);
+    const client = clients.find(item => item.id === state.clientId) || clients[0];
+    if (!client) {
+      main.innerHTML = heading('Piso', 'Captura el entrenamiento por serie.') + empty('Asigna una rutina a un alumno activo para registrar su sesión.');
+      return;
+    }
+    state.clientId = client.id;
+    const day = client.assignment.days.find(item => item.id === state.dayId) || client.assignment.days[0];
+    state.dayId = day.id;
+    const key = draftKey(client, day);
+    const draft = getDraft(key, day);
+    main.innerHTML = heading('Piso', client.assignment.name) + `
+      <div class="filters">
+        <label>Alumno<select id="floor-client">${options(clients, state.clientId)}</select></label>
+        <label>Día<select id="floor-day">${options(client.assignment.days.map(item => ({id: item.id, name: item.label})), day.id)}</select></label>
+        <label>Fecha<input type="date" id="floor-date" value="${html(state.date)}" required></label>
+      </div>
+      <form id="floor-form">
+        <fieldset id="capture-fields" class="capture-fields"${draft.attempted ? ' disabled' : ''}>
+          <div class="stack">${day.exercises.map((exercise, index) => floorExercise(exercise, draft.exercises[index], index)).join('')}
+            <label>Notas de la sesión<textarea name="notes" maxlength="1000">${html(draft.notes)}</textarea></label>
+          </div>
+        </fieldset>
+        <div class="floor-foot">
+          <p class="muted" id="draft-status">${draft.attempted ? 'Guardado sin confirmar. Reintenta con los mismos datos.' : 'Los cambios quedan en este dispositivo hasta guardar la sesión.'}</p>
+          <button class="primary" type="submit">${draft.attempted ? 'Reintentar guardado' : 'Guardar sesión'}</button>
+        </div>
+      </form>`;
+    main.querySelector('#floor-client').onchange = event => {
+      state.clientId = event.target.value;
+      state.dayId = '';
+      render();
+    };
+    main.querySelector('#floor-day').onchange = event => { state.dayId = event.target.value; render(); };
+    main.querySelector('#floor-date').onchange = event => { if (event.target.value) state.date = event.target.value; render(); };
+    const form = main.querySelector('form');
+    const status = form.querySelector('#draft-status');
+
+    function keep() {
+      status.textContent = retainDraft(key, draft)
+        ? 'Borrador guardado en este dispositivo.'
+        : 'El navegador no permitió guardar el borrador. Mantén esta página abierta.';
+    }
+
+    form.oninput = event => {
+      const field = event.target;
+      if (field.name === 'notes') draft.notes = field.value;
+      else {
+        const exercise = draft.exercises[Number(field.closest('[data-floor-exercise]').dataset.floorExercise)];
+        if (field.name === 'equipment' || field.name === 'unit') exercise[field.name] = field.value;
+        else {
+          const set = exercise.sets[Number(field.closest('[data-set]').dataset.set)];
+          set[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+        }
+      }
+      keep();
+    };
+
+    form.onclick = async event => {
+      const button = event.target.closest('button[data-floor-action]');
+      if (!button) return;
+      const index = Number(button.closest('[data-floor-exercise]').dataset.floorExercise);
+      const row = draft.exercises[index];
+      const exercise = day.exercises[index];
+      if (button.dataset.floorAction === 'add') row.sets.push({weight: '', reps: '', done: false});
+      if (button.dataset.floorAction === 'remove') {
+        const last = row.sets.at(-1);
+        if ((last.weight !== '' || last.reps !== '' || last.done) && !window.confirm('¿Quitar la última serie capturada?')) return;
+        row.sets.pop();
+      }
+      if (button.dataset.floorAction === 'last') {
+        button.disabled = true;
+        try {
+          const history = await api('history', {clientId: client.id, exerciseId: exercise.exerciseId, to: state.date});
+          if (!form.isConnected || draft.attempted) return;
+          const source = history.entries[0]?.rows.filter(set => set.exerciseId === exercise.exerciseId);
+          if (!source?.length) {
+            button.disabled = false;
+            return show('Este alumno todavía no tiene marcas para ese ejercicio.');
+          }
+          if (row.sets.some(set => set.weight !== '' || set.reps !== '' || set.done) &&
+            !window.confirm('¿Reemplazar las series actuales de este ejercicio?')) {
+            button.disabled = false;
+            return;
+          }
+          const sameExercise = source.filter(set => set.position === source[0].position);
+          row.unit = sameExercise[0].unit;
+          row.equipment = sameExercise[0].equipment;
+          row.sets = Array.from({length: Math.max(exercise.count, ...sameExercise.map(set => set.set))}, (_, setIndex) => {
+            const saved = sameExercise.find(set => set.set === setIndex + 1);
+            return {weight: saved?.weight ?? '', reps: saved?.reps ?? '', done: false};
+          });
+        } catch (error) {
+          button.disabled = false;
+          return failed(error);
+        }
+      }
+      keep();
+      renderFloor();
+    };
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const rows = [];
+      day.exercises.forEach((exercise, index) => {
+        const capture = draft.exercises[index];
+        capture.sets.forEach((set, position) => {
+          if (String(set.weight).trim() || String(set.reps).trim() || set.done) {
+            rows.push({...set, position: index + 1, set: position + 1, exercise: exercise.name, exerciseId: exercise.exerciseId,
+              unit: capture.unit, equipment: capture.equipment, metric: metricFor(exercise)});
+          }
+        });
+      });
+      let entry;
+      try {
+        entry = domain.session({id: draft.id, clientId: client.id, assignmentId: client.assignment.id,
+          dayId: day.id, date: state.date, notes: draft.notes, rows});
+      } catch (error) {
+        return failed(rows.length ? error : new Error('Captura al menos una serie antes de guardar.'));
+      }
+      draft.attempted = true;
+      retainDraft(key, draft);
+      const button = form.querySelector('button.primary');
+      button.disabled = true;
+      form.querySelector('#capture-fields').disabled = true;
+      status.textContent = 'Guardando sesión…';
+      try {
+        await api('saveSession', entry);
+        clearDraft(key);
+        if (form.isConnected) renderFloor();
+        show('Sesión guardada en el historial.');
+      } catch (error) {
+        if (form.isConnected) renderFloor();
+        failed(error);
+      }
+    };
+  }
+
+  function floorExercise(exercise, capture, index) {
+    const metric = metricFor(exercise);
+    return `<article class="panel" data-floor-exercise="${index}">
+      <div class="exercise-head"><div><h2>${html(exercise.name)}</h2>
+        <p class="muted">${exercise.target ? html(exercise.target) : exercise.count + ' series previstas'}</p></div>
+        <select name="unit" aria-label="Unidad de ${html(exercise.name)}">${options([{id: 'kg', name: 'kg'}, {id: 'lbs', name: 'lb'}], capture.unit)}</select>
+      </div>
+      <div class="sets">
+        <div class="set set-head" aria-hidden="true"><span></span><span>Peso</span><span>${metric === 'seg' ? 'Segundos' : 'Reps'}</span><span>Hecha</span></div>
+        ${capture.sets.map((set, number) => `<div class="set" data-set="${number}">
+          <span class="set-name">S${number + 1}</span>
+          <input name="weight" inputmode="decimal" maxlength="12" value="${html(set.weight)}" placeholder="—" aria-label="Peso de la serie ${number + 1}">
+          <input name="reps" inputmode="numeric" maxlength="8" value="${html(set.reps)}" placeholder="—" aria-label="${metric === 'seg' ? 'Segundos' : 'Reps'} de la serie ${number + 1}">
+          <input type="checkbox" name="done" aria-label="Completar serie ${number + 1}"${set.done ? ' checked' : ''}>
+        </div>`).join('')}
+        <label class="equipment">Equipo<input name="equipment" maxlength="80" value="${html(capture.equipment)}" placeholder="Opcional"></label>
+        <div class="actions">
+          <button type="button" class="quiet" data-floor-action="add"${capture.sets.length >= 20 ? ' disabled' : ''}>+ Serie</button>
+          <button type="button" class="quiet" data-floor-action="remove"${capture.sets.length <= 1 ? ' disabled' : ''}>Quitar última</button>
+          <button type="button" class="quiet" data-floor-action="last">Copiar últimas marcas</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderHistory() {
+    const id = requestId;
+    const filters = state.filters;
+    const exerciseOptions = new Map();
+    for (const plan of [...catalog, ...state.templates, ...state.clients.map(person => person.assignment).filter(Boolean)]) {
+      for (const day of plan.days) {
+        for (const exercise of day.exercises) exerciseOptions.set(exercise.exerciseId, exercise.name);
+      }
+    }
+    const exercises = [...exerciseOptions].map(([id, name]) => ({id, name})).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    main.innerHTML = heading('Historial', 'Consulta las marcas guardadas por alumno y ejercicio.') + `
+      <form class="filters" id="history-filters">
+        <label>Alumno<select name="clientId">${options(state.clients, filters.clientId, 'Todos los alumnos')}</select></label>
+        <label>Ejercicio<select name="exerciseId">${options(exercises, filters.exerciseId, 'Todos los ejercicios')}</select></label>
+        <label>Desde<input type="date" name="from" value="${html(filters.from)}"></label>
+        <label>Hasta<input type="date" name="to" value="${html(filters.to)}"></label>
+        <div class="actions"><button class="primary">Buscar</button></div>
+      </form><div class="stack" id="results" aria-live="polite"><p class="muted">Cargando sesiones…</p></div>`;
+    const form = main.querySelector('form');
+    form.onsubmit = event => {
+      event.preventDefault();
+      state.filters = {...Object.fromEntries(new FormData(form)), offset: 0};
+      render();
+    };
+    const results = main.querySelector('#results');
+    api('history', filters).then(({entries, more}) => {
+      if (requestId !== id) return;
+      results.innerHTML = entries.length ? entries.map(entry => sessionCard(entry, filters.exerciseId)).join('') :
+        empty('No hay sesiones para estos filtros.');
+      if (filters.offset || more) {
+        results.insertAdjacentHTML('beforeend', `<div class="actions">${filters.offset ? '<button id="prev">Anterior</button>' : ''}${more ? '<button id="next">Siguiente</button>' : ''}</div>`);
+        results.querySelector('#prev')?.addEventListener('click', () => { state.filters.offset -= 20; render(); });
+        results.querySelector('#next')?.addEventListener('click', () => { state.filters.offset += 20; render(); });
+      }
+    }).catch(error => {
+      if (requestId === id) results.innerHTML = `<p class="error">${html(error.message)}</p>`;
+    });
+  }
+
+  function sessionCard(entry, exerciseId) {
+    const groups = new Map();
+    for (const row of entry.rows) {
+      if (exerciseId && exerciseId !== row.exerciseId) continue;
+      if (!groups.has(row.position)) groups.set(row.position, []);
+      groups.get(row.position).push(row);
+    }
+    return `<details${exerciseId ? ' open' : ''}><summary>${html(entry.date)} · ${html(entry.clientName)} · ${html(entry.day)}</summary>
+      <div class="stack">
+      ${entry.notes ? `<p class="muted">${html(entry.notes)}</p>` : ''}
+      ${[...groups.values()].map(rows => `<div><h3>${html(rows[0].exercise)}</h3>
+        ${rows[0].equipment ? `<p class="muted">${html(rows[0].equipment)}</p>` : ''}
+        <div class="session-series">${rows.map(row => `<span class="series-chip">S${row.set} · ${row.weight === null ? '—' : html(row.weight + ' ' + unitLabel(row.unit))} × ${row.reps === null ? '—' : html(row.reps + ' ' + row.metric)}${row.done ? ' ✓' : ''}</span>`).join('')}</div>
+      </div>`).join('')}
+      </div></details>`;
+  }
+
+  nav.onclick = event => {
+    const button = event.target.closest('[data-view]');
+    if (button) go(button.dataset.view);
+  };
+  logout.onclick = () => {
+    api('logout').catch(() => {});
+    reset();
+  };
+  renderLogin();
+})();
+
+</script>
+</body>
+</html>
