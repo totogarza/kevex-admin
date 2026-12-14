@@ -10,6 +10,116 @@
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text)}.shell{max-width:1120px;margin:auto;padding-inline:26px}.site-header{background:#111417;border-bottom:1px solid var(--line)}.bar,.identity,.account,.actions,.row,.section-head{display:flex;align-items:center;gap:12px}.bar,.section-head{justify-content:space-between}.bar{min-height:72px}.identity strong{font-size:1rem;letter-spacing:.11em}.identity small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.21em;margin-top:2px}.logo{background:var(--accent);color:var(--dark);display:grid;place-items:center;width:39px;height:39px;font-size:1.2rem;font-weight:950;font-style:italic}.account span{font-size:.75rem;color:var(--muted)}.workspace{padding-top:20px;padding-bottom:72px}nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:30px;overflow:auto}nav button{border-radius:5px 5px 0 0;border-color:transparent;background:none;color:var(--muted);min-width:84px}nav button[aria-current]{color:var(--accent);border-bottom-color:var(--accent);background:#222a1a}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.25rem,6vw,3.65rem);font-weight:850;letter-spacing:-.06em;line-height:1.04}h2{font-size:1.35rem;letter-spacing:-.03em}h3{font-size:1.05rem}p{line-height:1.5}p+*,h2+*,h3+*{margin-top:7px}.muted{color:var(--muted);font-size:.88rem}.error{color:var(--error);font-size:.9rem}.section-head{margin-bottom:24px}.section-head p{margin-top:8px}.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:13px}.stack{display:grid;gap:12px}.actions{flex-wrap:wrap}.actions.end{justify-content:flex-end}button,.button,input,select,textarea{font:inherit;border-radius:7px;border:1px solid var(--line)}button,.button{min-height:42px;padding:8px 13px;font-size:.86rem;font-weight:700;cursor:pointer;background:#24292e;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover,.button:hover{filter:brightness(1.15)}button:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);color:var(--dark);border-color:var(--accent)}.quiet{background:transparent}.danger{color:var(--error)}button:focus-visible,.button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input,select,textarea{width:100%;background:var(--panel-deep);color:var(--text);padding:10px;min-height:43px}textarea{min-height:84px;resize:vertical}label{display:grid;gap:5px;color:#d6dcdb;font-size:.83rem;font-weight:650}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:18px}.filters .actions{align-self:end}.login{max-width:460px;margin:clamp(28px,9vh,94px) auto}.login .panel{margin-top:24px;padding:22px}.login h1{font-size:clamp(2.4rem,7vw,3.6rem)}.pill{display:inline-flex;width:max-content;border:1px solid #4f6233;color:var(--accent);border-radius:20px;padding:3px 8px;font-size:.73rem;font-weight:700}.exercise-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.exercise-head select{width:auto;min-height:36px;padding:6px}.sets,.set{display:grid;gap:7px}.set{grid-template-columns:2.1rem minmax(0,1fr) minmax(0,1fr) 2.85rem;align-items:center}.set input{text-align:center;font-variant-numeric:tabular-nums}.set input[type=checkbox]{width:24px;height:24px;min-height:0;justify-self:center;accent-color:var(--accent)}.set-name{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}.set-head{font-size:.72rem;color:var(--muted);text-align:center}.floor-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.floor-foot p{margin:0}.empty{border:1px dashed var(--line);padding:28px 18px;color:var(--muted);border-radius:12px}.day-edit{border:1px solid var(--line);border-radius:9px;padding:12px}.day-edit legend{padding:0 6px;color:var(--muted)}.exercise-edit{display:grid;grid-template-columns:minmax(120px,2fr) minmax(75px,1fr) 70px 66px auto;gap:8px;align-items:end}.responsive-scroll{max-height:44vh;overflow:auto;padding:2px}.session-series{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}.series-chip{background:var(--panel-deep);border:1px solid var(--line);padding:4px 7px;border-radius:5px;font-size:.78rem;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:750}details[open] summary{margin-bottom:13px}dialog{width:min(720px,calc(100% - 22px));max-height:92vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #59616a;border-radius:12px;padding:20px}dialog::backdrop{background:#080a0bcc}.dialog-head{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}#notice{position:fixed;z-index:3;bottom:15px;right:15px;max-width:min(430px,calc(100% - 30px));background:#d9ff92;color:#202b0e;padding:13px 16px;border-radius:9px;font-size:.9rem;font-weight:700}#notice[data-error]{background:#ffd1cc;color:#490d08}.file-label input{font-size:.8rem}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:18px;min-height:18px;accent-color:var(--accent)}
 @media(max-width:580px){.shell{padding-inline:14px}.bar{min-height:62px}.workspace{padding-top:10px}nav{margin-bottom:21px}.section-head{align-items:flex-start;flex-wrap:wrap;gap:12px}.panel,details{padding:13px}.exercise-edit{grid-template-columns:1fr 1fr 1fr}.exercise-edit label:first-child{grid-column:span 2}.floor-foot{align-items:stretch;flex-direction:column}.floor-foot .primary{width:100%}.login .panel{padding:18px}.account{gap:6px}}
 .capture-fields{margin:0;padding:0;border:0;min-width:0}.capture-fields:disabled{opacity:.68}.equipment{width:min(100%,300px);margin-block:3px}
+
+/* The floor follows the original log's compact, blue-on-slate layout. */
+.in-floor {
+  --bg: #090d16;
+  --panel: #111827;
+  --panel-deep: #0f172a;
+  --line: #293548;
+  --text: #f1f5f9;
+  --muted: #a7b5c8;
+  --accent: #38bdf8;
+  --dark: #07111d;
+  --done: #34d399;
+}
+.in-floor .site-header { background: var(--panel); }
+.in-floor .bar, .in-floor .workspace { max-width: 720px; }
+.in-floor .bar { min-height: 54px; }
+.in-floor .logo { width: 31px; height: 31px; font-size: .96rem; border-radius: 6px; }
+.in-floor .identity strong { font-size: .84rem; }
+.in-floor .identity small { font-size: .55rem; letter-spacing: .16em; }
+.in-floor .account .quiet { min-height: 32px; }
+.in-floor .workspace { padding-top: 8px; }
+.in-floor nav { margin-bottom: 12px; }
+.in-floor nav button { min-width: 0; min-height: 36px; flex: 1; }
+.in-floor nav button[aria-current] { background: #113147; }
+.floor-workspace { display: grid; gap: 10px; }
+.floor-workspace h1 { font-size: clamp(1.45rem,5vw,2rem); letter-spacing: -.035em; margin-bottom: 2px; }
+.floor-athletes { display: flex; gap: 6px; align-items: flex-start; min-width: 0; }
+.floor-pills {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  position: relative;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #384c61 transparent;
+  flex: 1;
+}
+.floor-pill, .floor-new {
+  flex: 0 0 auto;
+  max-width: min(78vw, 250px);
+  min-height: 40px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: .77rem;
+}
+.floor-pill[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--dark); }
+.floor-days .floor-pill { color: var(--muted); }
+.floor-days .floor-pill[aria-pressed=true] { background: #11273b; color: var(--accent); }
+.floor-new { border-style: dashed; border-color: #235e7a; background: #0b2638; color: var(--accent); margin-top: 2px; }
+.floor-client-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #61451f;
+  border-radius: 11px;
+  background: var(--panel);
+  padding: 7px 10px;
+}
+.floor-plan { color: #fbbf65; font-size: .78rem; font-weight: 750; }
+.floor-workspace .panel { padding: 10px; border-radius: 13px; }
+.floor-client-panel button, .floor-session-actions button, .floor-session-actions .button,
+.floor-workspace article .actions button { min-height: 35px; font-size: .74rem; padding: 5px 9px; }
+.floor-session-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.floor-session h2, .floor-foot h2 { font-size: 1rem; }
+.floor-session p { font-size: .76rem; margin-top: 2px; }
+.floor-session strong { color: var(--done); font-variant-numeric: tabular-nums; }
+.floor-date { width: min(44%, 160px); font-size: .7rem; }
+.floor-date input { min-height: 36px; padding: 4px 6px; font-size: .85rem; }
+.floor-session progress { width: 100%; height: 6px; display: block; margin: 8px 0; accent-color: var(--done); }
+.floor-session progress::-webkit-progress-bar { border-radius: 7px; background: var(--bg); }
+.floor-session progress::-webkit-progress-value { border-radius: 7px; background: var(--done); }
+.floor-session-actions { justify-content: space-between; }
+.floor-jump { background: #11273b; color: var(--accent); }
+.floor-workspace .stack { gap: 9px; }
+.floor-workspace .exercise-head { margin-bottom: 7px; }
+.floor-workspace .exercise-head h2 { font-size: 1rem; }
+.floor-workspace .exercise-head p { margin-top: 2px; color: var(--accent); font-size: .76rem; }
+.floor-workspace .exercise-head select { font-size: .8rem; }
+.floor-workspace .set { grid-template-columns: 2.2rem minmax(0,1fr) minmax(0,1fr) 2.6rem; gap: 5px; }
+.floor-workspace .set-name {
+  background: var(--panel-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+  padding: 9px 0;
+  font-weight: 750;
+}
+.floor-workspace .set input { min-height: 38px; padding: 3px 5px; font-size: 16px; }
+.floor-workspace .set-done .set-name { color: var(--done); border-color: #257861; background: #11312e; }
+.floor-workspace .set-done input { border-color: #257861; }
+.floor-workspace .set-check { display: grid; position: relative; place-items: center; min-width: 0; }
+.floor-workspace .set-check input {
+  appearance: none; width: 100%; height: 38px; margin: 0; background: var(--panel-deep);
+}
+.floor-workspace .set-check input:checked { background: #159c77; border-color: #30c399; }
+.floor-workspace .set-check span { pointer-events: none; position: absolute; color: #9aaec3; font-size: 1.2rem; }
+.floor-workspace .set-check input:checked + span { color: #061c15; }
+.floor-workspace .equipment input { min-height: 35px; padding: 5px 8px; }
+.floor-workspace .floor-foot { margin-top: 10px; align-items: stretch; }
+.floor-workspace .floor-foot .primary { background: var(--done); border-color: var(--done); }
+.floor-workspace .floor-foot p { margin-top: 3px; }
+.floor-workspace .floor-notes { margin: 0; }
+@media (max-width: 580px) {
+  .in-floor .shell { padding-inline: 10px; }
+  .floor-workspace .floor-foot { gap: 8px; }
+}
 </style>
 </head>
 <body>
@@ -21,17 +131,19 @@
   </header>
   <div class="workspace shell">
     <nav id="nav" aria-label="Secciones" hidden>
-      <button data-view="clients">Alumnos</button>
-      <button data-view="catalog">Rutinas</button>
       <button data-view="floor">Piso</button>
       <button data-view="history">Historial</button>
+      <button data-view="clients">Alumnos</button>
+      <button data-view="catalog">Rutinas</button>
     </nav>
     <main id="main"></main>
   </div>
   <dialog id="editor" aria-labelledby="editor-title"></dialog>
   <div id="notice" role="status" aria-live="polite" hidden></div>
 <script>
-globalThis.BREAKERS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzwRzx6bNFui1lZBAjknm6PKZ5gvLlJar-e-CMvbRMzAQQj7NEZY3hpzICVAtqTNDNaAQ/exec";
+// URL pública del despliegue. La contraseña se configura solo en Apps Script.
+globalThis.BREAKERS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzwRzx6bNFui1lZBAjknm6PKZ5gvLlJar-e-CMvbRMzAQQj7NEZY3hpzICVAtqTNDNaAQ/exec';
+
 globalThis.BREAKERS_CATALOG = [
   {
     "id": "plantilla-1",
@@ -2706,11 +2818,12 @@ globalThis.BreakersStore = (() => {
     cloud: native ? store.cloud(store.native()) : endpoint ? store.cloud(store.http(endpoint)) : null
   };
   const state = {
-    access: native || endpoint ? 'cloud' : 'demo', logged: false, view: 'clients',
+    access: native || endpoint ? 'cloud' : 'demo', logged: false, view: 'floor',
     clients: [], templates: [], clientId: '', dayId: '', date: localDate(),
     filters: {clientId: '', exerciseId: '', from: '', to: '', offset: 0}
   };
   const unsaved = new Map();
+  const floorDays = new Map();
   let requestId = 0;
   let noticeTimer;
   const html = value => String(value ?? '').replace(/[&<>"']/g, character =>
@@ -2766,6 +2879,7 @@ globalThis.BreakersStore = (() => {
   }
 
   function renderLogin() {
+    document.body.classList.remove('in-floor');
     nav.hidden = true;
     logout.hidden = true;
     mode.textContent = '';
@@ -2813,15 +2927,17 @@ globalThis.BreakersStore = (() => {
     state.templates = [];
     state.clientId = '';
     state.dayId = '';
+    floorDays.clear();
     state.date = localDate();
     state.filters = {clientId: '', exerciseId: '', from: '', to: '', offset: 0};
-    state.view = 'clients';
+    state.view = 'floor';
     if (editor.open) editor.close();
     renderLogin();
   }
 
   function render() {
     requestId++;
+    document.body.classList.toggle('in-floor', state.view === 'floor');
     nav.hidden = false;
     logout.hidden = false;
     mode.textContent = state.access === 'demo' ? 'Demo local' : 'Google Sheets';
@@ -2855,7 +2971,7 @@ globalThis.BreakersStore = (() => {
       button.onclick = () => editClient(state.clients.find(item => item.id === button.dataset.client));
     });
     main.querySelectorAll('[data-floor]').forEach(button => {
-      button.onclick = () => { state.clientId = button.dataset.floor; state.dayId = ''; go('floor'); };
+      button.onclick = () => { state.clientId = button.dataset.floor; state.dayId = floorDays.get(state.clientId) || ''; go('floor'); };
     });
     main.querySelectorAll('[data-history]').forEach(button => {
       button.onclick = () => { state.filters = {...state.filters, clientId: button.dataset.history, offset: 0}; go('history'); };
@@ -3071,42 +3187,98 @@ globalThis.BreakersStore = (() => {
     return /\d\s*(s|seg|sec)\b/i.test(exercise.target) ? 'seg' : 'reps';
   }
 
+  function floorButtons(items, selected, type) {
+    return items.map(item => `<button type="button" class="floor-pill" data-${type}="${html(item.id)}"
+      aria-pressed="${item.id === selected}">${html(item.name)}</button>`).join('');
+  }
+
   function renderFloor() {
-    const clients = activeClients().filter(item => item.assignment);
-    const client = clients.find(item => item.id === state.clientId) || clients[0];
-    if (!client) {
-      main.innerHTML = heading('Piso', 'Captura el entrenamiento por serie.') + empty('Asigna una rutina a un alumno activo para registrar su sesión.');
-      return;
-    }
-    state.clientId = client.id;
-    const day = client.assignment.days.find(item => item.id === state.dayId) || client.assignment.days[0];
-    state.dayId = day.id;
-    const key = draftKey(client, day);
-    const draft = getDraft(key, day);
-    main.innerHTML = heading('Piso', client.assignment.name) + `
-      <div class="filters">
-        <label>Alumno<select id="floor-client">${options(clients, state.clientId)}</select></label>
-        <label>Día<select id="floor-day">${options(client.assignment.days.map(item => ({id: item.id, name: item.label})), day.id)}</select></label>
-        <label>Fecha<input type="date" id="floor-date" value="${html(state.date)}" required></label>
+    const clients = activeClients();
+    const client = clients.find(item => item.id === state.clientId) || clients.find(item => item.assignment) || clients[0];
+    state.clientId = client?.id || '';
+    const dayOptions = client?.assignment?.days || [];
+    const day = dayOptions.find(item => item.id === state.dayId) || dayOptions[0];
+    state.dayId = day?.id || '';
+    const key = day ? draftKey(client, day) : '';
+    const draft = day ? getDraft(key, day) : null;
+    main.innerHTML = `<div class="floor-workspace">
+      <h1>Bitácora de Piso</h1>
+      <section class="floor-athletes" aria-label="Selector de alumnos">
+        <div class="floor-pills" role="group" aria-label="Alumnos">${floorButtons(clients, state.clientId, 'floor-athlete')}</div>
+        <button type="button" class="floor-new" id="floor-new">+ Nuevo</button>
+      </section>
+      ${client ? `<div class="floor-client-panel">
+        <div><p class="floor-plan">${html(client.assignment?.name || 'Sin rutina asignada')}</p>
+          ${client.notes ? `<p class="muted">${html(client.notes)}</p>` : ''}</div>
+        <button type="button" class="quiet" id="floor-edit-client">Editar atleta</button>
+      </div>` : ''}
+      ${day ? `<div class="floor-pills floor-days" role="group" aria-label="Días de la rutina">
+        ${floorButtons(dayOptions.map(item => ({id: item.id, name: item.label})), day.id, 'floor-day')}
       </div>
+      <section class="panel floor-session">
+        <div class="floor-session-top">
+          <div><h2>${html(day.label)}</h2><p class="muted">Series completadas <strong id="set-count"></strong></p></div>
+          <label class="floor-date">Fecha<input type="date" id="floor-date" value="${html(state.date)}" required></label>
+        </div>
+        <progress id="set-progress" value="0" max="1" aria-label="Series completadas"></progress>
+        <div class="actions floor-session-actions">
+          <button type="button" class="quiet" id="floor-edit-plan">Editar rutina</button>
+          <a href="#floor-submit" class="button floor-jump">Ir a guardar</a>
+        </div>
+      </section>
       <form id="floor-form">
         <fieldset id="capture-fields" class="capture-fields"${draft.attempted ? ' disabled' : ''}>
           <div class="stack">${day.exercises.map((exercise, index) => floorExercise(exercise, draft.exercises[index], index)).join('')}
-            <label>Notas de la sesión<textarea name="notes" maxlength="1000">${html(draft.notes)}</textarea></label>
+            <label class="panel floor-notes">Notas de la sesión<textarea name="notes" maxlength="1000">${html(draft.notes)}</textarea></label>
           </div>
         </fieldset>
-        <div class="floor-foot">
-          <p class="muted" id="draft-status">${draft.attempted ? 'Guardado sin confirmar. Reintenta con los mismos datos.' : 'Los cambios quedan en este dispositivo hasta guardar la sesión.'}</p>
-          <button class="primary" type="submit">${draft.attempted ? 'Reintentar guardado' : 'Guardar sesión'}</button>
+        <div class="panel floor-foot" id="floor-submit">
+          <div><h2>Cierre de sesión</h2>
+            <p class="muted" id="draft-status">${draft.attempted ? 'Guardado sin confirmar. Reintenta con los mismos datos.' : 'El borrador queda en este dispositivo hasta guardar.'}</p></div>
+          <button class="primary" type="submit">${draft.attempted ? 'Reintentar guardado' : 'Guardar sesión en historial'}</button>
         </div>
-      </form>`;
-    main.querySelector('#floor-client').onchange = event => {
-      state.clientId = event.target.value;
-      state.dayId = '';
-      render();
+      </form>` : empty(client ? 'Asigna una rutina a este atleta para registrar su sesión.' : 'Da de alta a un alumno para empezar.')}
+    </div>`;
+
+    main.querySelector('#floor-new').onclick = () => editClient();
+    main.querySelector('#floor-edit-client')?.addEventListener('click', () => editClient(client));
+    for (const button of main.querySelectorAll('[data-floor-athlete]')) {
+      button.onclick = () => {
+        if (state.clientId === button.dataset.floorAthlete) return;
+        state.clientId = button.dataset.floorAthlete;
+        state.dayId = floorDays.get(state.clientId) || '';
+        renderFloor();
+      };
+    }
+    for (const selected of main.querySelectorAll('.floor-pill[aria-pressed="true"]')) {
+      const group = selected.parentElement;
+      group.scrollLeft = selected.offsetLeft - group.offsetLeft - Math.max(0, (group.clientWidth - selected.offsetWidth) / 2);
+    }
+    if (!day) return;
+    main.querySelector('#floor-edit-plan').onclick = () => editPlan(client.assignment, client);
+    for (const button of main.querySelectorAll('[data-floor-day]')) {
+      button.onclick = () => {
+        if (state.dayId === button.dataset.floorDay) return;
+        state.dayId = button.dataset.floorDay;
+        floorDays.set(client.id, state.dayId);
+        renderFloor();
+      };
+    }
+    main.querySelector('#floor-date').onchange = event => {
+      if (event.target.value) state.date = event.target.value;
+      renderFloor();
     };
-    main.querySelector('#floor-day').onchange = event => { state.dayId = event.target.value; render(); };
-    main.querySelector('#floor-date').onchange = event => { if (event.target.value) state.date = event.target.value; render(); };
+
+    function updateProgress() {
+      const sets = draft.exercises.flatMap(exercise => exercise.sets);
+      const completed = sets.filter(set => set.done).length;
+      const progress = main.querySelector('#set-progress');
+      progress.max = sets.length;
+      progress.value = completed;
+      main.querySelector('#set-count').textContent = completed + ' / ' + sets.length;
+    }
+
+    updateProgress();
     const form = main.querySelector('form');
     const status = form.querySelector('#draft-status');
 
@@ -3125,6 +3297,10 @@ globalThis.BreakersStore = (() => {
         else {
           const set = exercise.sets[Number(field.closest('[data-set]').dataset.set)];
           set[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+          if (field.name === 'done') {
+            field.closest('[data-set]').classList.toggle('set-done', field.checked);
+            updateProgress();
+          }
         }
       }
       keep();
@@ -3219,17 +3395,17 @@ globalThis.BreakersStore = (() => {
       </div>
       <div class="sets">
         <div class="set set-head" aria-hidden="true"><span></span><span>Peso</span><span>${metric === 'seg' ? 'Segundos' : 'Reps'}</span><span>Hecha</span></div>
-        ${capture.sets.map((set, number) => `<div class="set" data-set="${number}">
+        ${capture.sets.map((set, number) => `<div class="set${set.done ? ' set-done' : ''}" data-set="${number}">
           <span class="set-name">S${number + 1}</span>
-          <input name="weight" inputmode="decimal" maxlength="12" value="${html(set.weight)}" placeholder="—" aria-label="Peso de la serie ${number + 1}">
+          <input name="weight" inputmode="decimal" maxlength="12" value="${html(set.weight)}" placeholder="Peso" aria-label="Peso de la serie ${number + 1}">
           <input name="reps" inputmode="numeric" maxlength="8" value="${html(set.reps)}" placeholder="—" aria-label="${metric === 'seg' ? 'Segundos' : 'Reps'} de la serie ${number + 1}">
-          <input type="checkbox" name="done" aria-label="Completar serie ${number + 1}"${set.done ? ' checked' : ''}>
+          <label class="set-check"><input type="checkbox" name="done" aria-label="Completar serie ${number + 1}"${set.done ? ' checked' : ''}><span aria-hidden="true">✓</span></label>
         </div>`).join('')}
         <label class="equipment">Equipo<input name="equipment" maxlength="80" value="${html(capture.equipment)}" placeholder="Opcional"></label>
         <div class="actions">
           <button type="button" class="quiet" data-floor-action="add"${capture.sets.length >= 20 ? ' disabled' : ''}>+ Serie</button>
-          <button type="button" class="quiet" data-floor-action="remove"${capture.sets.length <= 1 ? ' disabled' : ''}>Quitar última</button>
-          <button type="button" class="quiet" data-floor-action="last">Copiar últimas marcas</button>
+          <button type="button" class="quiet" data-floor-action="remove"${capture.sets.length <= 1 ? ' disabled' : ''}>− Serie</button>
+          <button type="button" class="quiet" data-floor-action="last">Copiar anterior</button>
         </div>
       </div>
     </article>`;
